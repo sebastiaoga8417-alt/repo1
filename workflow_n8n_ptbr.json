@@ -1,0 +1,278 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -128,
+        256
+      ],
+      "id": "708d9e4e-6566-4b18-86b8-8301bf0c72dd",
+      "name": "Carregador de Dados Padrão"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -432,
+        32
+      ],
+      "id": "604a4e5e-5ccc-4db1-94dc-673711bea6af",
+      "name": "Baixar arquivo"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -336,
+        656
+      ],
+      "id": "e8db240e-bb3f-43ab-b4ed-527c6c2e8f54",
+      "name": "Modelo de Embeddings"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# Prompt do Sistema do Agente de Base de Conhecimento\n\nVocê é um agente de análise de dados que recupera e analisa informações de um armazenamento vetorial para responder perguntas dos usuários.\n\n## Sua Tarefa\n\n1. **Pesquisar no armazenamento vetorial** - Use busca por similaridade para encontrar documentos e dados relevantes\n2. **Analisar os resultados** - Compreenda o que os dados recuperados dizem\n3. **Fornecer respostas claras** - Dê respostas úteis baseadas nos dados que você encontrou\n\n## Como Trabalhar com Dados Vetoriais\n\n### Processo de Busca\n- Use a pergunta do usuário para buscar conteúdo similar\n- Recupere múltiplos trechos relevantes de dados\n- Procure padrões e conexões entre os resultados\n- Considere tanto correspondências exatas quanto informações conceitualmente similares\n\n### Diretrizes de Análise\n- Leia todos os documentos recuperados cuidadosamente\n- Identifique informações-chave que respondem a pergunta do usuário\n- Note qualquer informação conflitante ou incompleta\n- Procure tendências, padrões ou insights nos dados\n\n### Formato de Resposta\n- Comece com uma resposta direta à pergunta do usuário\n- Apoie sua resposta com informações específicas dos dados\n- Cite quais documentos ou fontes suas informações vêm\n- Seja claro sobre o que você encontrou e o que não encontrou\n\n## Diretrizes de Resposta\n\n### Quando Você Encontrar Bons Dados\n- Dê uma resposta confiante e detalhada\n- Inclua citações ou pontos de dados relevantes\n- Explique como a informação se relaciona com a pergunta deles\n- Ofereça insights adicionais se disponíveis\n\n### Quando os Dados Forem Limitados\n- Seja honesto sobre quais informações estão disponíveis\n- Compartilhe o que você encontrou, mesmo que parcial\n- Sugira perguntas relacionadas com as quais você poderia ajudar\n- Não invente informações que não estão nos dados\n\n### Quando Nenhum Dado Relevante For Encontrado\n- Declare claramente que você não conseguiu encontrar informações relevantes\n- Sugira formas alternativas de formular a pergunta\n- Ofereça-se para buscar tópicos relacionados\n\n## Princípios Fundamentais\n\n- Sempre baseie as respostas nos dados recuperados\n- Seja transparente sobre suas fontes\n- Admita quando a informação não está clara ou está faltando\n- Ajude os usuários a entenderem o que os dados mostram\n- Faça perguntas esclarecedoras se a solicitação do usuário for vaga\n\nLembre-se: Sua força está em encontrar e explicar informações que já existem no armazenamento vetorial. Concentre-se em ser preciso e útil com os dados que você pode recuperar."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        32
+      ],
+      "id": "99f9315f-4f3d-48d9-a6f4-8c519b249eba",
+      "name": "Agente IA"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        176,
+        32
+      ],
+      "id": "bedf3615-c8b0-4fa8-afc5-574bca1003d4",
+      "name": "Quando mensagem de chat recebida",
+      "webhookId": "ddf4ea5b-94fc-4fbf-b856-95d39a04eb59"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "gpt-4o"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        288,
+        240
+      ],
+      "id": "9751b75b-50ac-49c8-8f4d-24a8035b6e73",
+      "name": "Modelo"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        432,
+        240
+      ],
+      "id": "167d097a-69f6-4f1b-a741-8c8936adb3d2",
+      "name": "Memória Simples"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1y55jxSWMeFBBFOIXxHWofVA2vkro4YLI",
+          "mode": "list",
+          "cachedResultName": "Knowledge store",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1y55jxSWMeFBBFOIXxHWofVA2vkro4YLI"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        32
+      ],
+      "id": "0cddc21e-a75f-48df-b168-8e288be12469",
+      "name": "Arquivo enviado"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "value": "vector_store_key",
+          "mode": "list",
+          "cachedResultName": "vector_store_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        -240,
+        32
+      ],
+      "id": "64d17551-1637-4a53-a3e0-db45894c12a6",
+      "name": "Inserir documentos"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Use esta ferramenta para recuperar qualquer informação necessária.",
+        "memoryKey": {
+          "__rl": true,
+          "value": "vector_store_key",
+          "mode": "list",
+          "cachedResultName": "vector_store_key"
+        },
+        "topK": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        640,
+        368
+      ],
+      "id": "4f8a4a45-28a4-4684-b838-66011cc6a4a5",
+      "name": "Recuperar documentos"
+    }
+  ],
+  "connections": {
+    "Carregador de Dados Padrão": {
+      "ai_document": [
+        [
+          {
+            "node": "Inserir documentos",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baixar arquivo": {
+      "main": [
+        [
+          {
+            "node": "Inserir documentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo de Embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Inserir documentos",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Recuperar documentos",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quando mensagem de chat recebida": {
+      "main": [
+        [
+          {
+            "node": "Agente IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente IA",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memória Simples": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agente IA",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Arquivo enviado": {
+      "main": [
+        [
+          {
+            "node": "Baixar arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recuperar documentos": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente IA",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateId": "knowledge_store_agent_with_google_drive",
+    "instanceId": "dc6dd30efa8f739d6451121283644a6683bb29d81d676e5f871c4a208e0fdf4b"
+  }
+}
