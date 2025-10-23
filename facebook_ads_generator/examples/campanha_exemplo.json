@@ -1,0 +1,77 @@
+{
+  "campanha": {
+    "nome": "Black Friday 2024 - Eletrônicos",
+    "objetivo": "CONVERSIONS",
+    "orcamento_diario": 500.0,
+    "duracao_dias": 7
+  },
+  "produtos": [
+    {
+      "id": "prod_001",
+      "nome": "Smartphone XR Pro",
+      "preco": "R$ 2.499,90",
+      "beneficios": [
+        "Câmera 108MP profissional",
+        "Bateria que dura 3 dias",
+        "5G ultrarrápido",
+        "128GB de armazenamento"
+      ],
+      "url": "https://www.minhaloja.com.br/smartphone-xr-pro"
+    },
+    {
+      "id": "prod_002",
+      "nome": "Fone Bluetooth Premium",
+      "preco": "R$ 399,90",
+      "beneficios": [
+        "Cancelamento de ruído ativo",
+        "40h de bateria",
+        "Som Hi-Fi premium",
+        "Resistente à água"
+      ],
+      "url": "https://www.minhaloja.com.br/fone-bluetooth-premium"
+    },
+    {
+      "id": "prod_003",
+      "nome": "Smartwatch Fitness Pro",
+      "preco": "R$ 899,90",
+      "beneficios": [
+        "Monitora 100+ esportes",
+        "GPS integrado",
+        "Bateria de 14 dias",
+        "À prova d'água"
+      ],
+      "url": "https://www.minhaloja.com.br/smartwatch-fitness-pro"
+    }
+  ],
+  "variacoes": {
+    "titulos": [
+      "{{produto_nome}} com {{preco}}",
+      "Black Friday: {{produto_nome}}",
+      "Aproveite: {{produto_nome}}",
+      "{{beneficio_1}} - {{produto_nome}}",
+      "Oferta Relâmpago {{produto_nome}}"
+    ],
+    "descricoes": [
+      "🔥 BLACK FRIDAY: {{produto_nome}} por apenas {{preco}}! {{beneficio_1}}. Corre que acaba rápido!",
+      "Você está buscando {{produto_nome}}? {{beneficio_1}} e {{beneficio_2}}. Desconto especial hoje!",
+      "✨ {{produto_nome}} com desconto imperdível! {{beneficio_1}}. Aproveite enquanto durar o estoque!",
+      "🎯 {{beneficio_1}}? Conheça {{produto_nome}}! Apenas {{preco}} na Black Friday. Não perca!",
+      "Oferta exclusiva: {{produto_nome}} com {{preco}}. {{beneficio_1}} e {{beneficio_2}}. Garanta já!"
+    ],
+    "ctas": [
+      "SHOP_NOW",
+      "LEARN_MORE",
+      "GET_OFFER"
+    ]
+  },
+  "publicos": [
+    {
+      "nome": "Tech Enthusiasts 25-45",
+      "descricao": "Pessoas interessadas em tecnologia, gadgets e inovação, 25-45 anos, classe A/B"
+    },
+    {
+      "nome": "Fitness Lovers 18-40",
+      "descricao": "Praticantes de atividades físicas, interessados em saúde e bem-estar, 18-40 anos"
+    }
+  ]
+}
